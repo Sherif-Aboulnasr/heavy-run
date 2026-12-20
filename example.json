@@ -1,0 +1,11 @@
+{
+  "machines": [
+    {"id": "mac", "supports": ["swift", "node"], "cores": 6, "ram_mb": 8192},
+    {"id": "gpu", "supports": ["render"], "cores": 8, "ram_mb": 16384, "gpus": 1}
+  ],
+  "jobs": [
+    {"id": "tests", "requires": ["node"], "cores": 2, "ram_mb": 4096, "seconds": 25},
+    {"id": "build", "requires": ["swift"], "cores": 4, "ram_mb": 6144, "seconds": 60, "priority": 0},
+    {"id": "render", "requires": ["render"], "cores": 4, "ram_mb": 8192, "gpus": 1, "seconds": 120, "priority": 1}
+  ]
+}
